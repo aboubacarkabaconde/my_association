@@ -1,0 +1,184 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Bénéficiaires - {{ block.super }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title mb-5">Nos Bénéficiaires</h1>
+        <p class="lead text-center mb-5">Découvrez les enfants et familles que nous aidons grâce à votre générosité.</p>
+        
+        <!-- Filtres -->
+        <div class="row mb-5">
+            <div class="col-md-6 mx-auto">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Rechercher un bénéficiaire..." id="searchInput">
+                    <button class="btn btn-primary" type="button" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Liste des bénéficiaires -->
+        <div class="row" id="beneficiairesList">
+            {% for beneficiaire in beneficiaires %}
+            <div class="col-lg-4 col-md-6 mb-4 beneficiaire-item">
+                <div class="card h-100 text-center">
+                    {% if beneficiaire.image %}
+                    <img src="{{ beneficiaire.image.url }}" class="card-img-top" alt="{{ beneficiaire.prenom }} {{ beneficiaire.nom }}" style="height: 250px; object-fit: cover;">
+                    {% else %}
+                    <img src="{% static 'images/children1.jpg' %}" class="card-img-top" alt="{{ beneficiaire.prenom }} {{ beneficiaire.nom }}" style="height: 250px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ beneficiaire.prenom }} {{ beneficiaire.nom }}</h5>
+                        <p class="card-text">{{ beneficiaire.age }} ans</p>
+                        <p class="card-text">{{ beneficiaire.description|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#beneficiaireModal{{ beneficiaire.id }}">
+                            Voir plus
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal -->
+            <div class="modal fade" id="beneficiaireModal{{ beneficiaire.id }}" tabindex="-1" aria-labelledby="beneficiaireModalLabel{{ beneficiaire.id }}" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="beneficiaireModalLabel{{ beneficiaire.id }}">{{ beneficiaire.prenom }} {{ beneficiaire.nom }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    {% if beneficiaire.image %}
+                                    <img src="{{ beneficiaire.image.url }}" class="img-fluid rounded" alt="{{ beneficiaire.prenom }} {{ beneficiaire.nom }}">
+                                    {% else %}
+                                    <img src="{% static 'images/pexels-philboakye-2351856.jpg' %}" class="img-fluid rounded" alt="{{ beneficiaire.prenom }} {{ beneficiaire.nom }}">
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-7">
+                                    <p><strong>Âge :</strong> {{ beneficiaire.age }} ans</p>
+                                    <p><strong>Date d'ajout :</strong> {{ beneficiaire.date_ajout|date:"d F Y" }}</p>
+                                    <p><strong>Description :</strong></p>
+                                    <p>{{ beneficiaire.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                            <a href="#" class="btn btn-primary">Faire un don</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-child fa-4x text-muted mb-3"></i>
+                <h3>Aucun bénéficiaire pour le moment</h3>
+                <p class="text-muted">Revenez bientôt pour découvrir les personnes que nous aidons.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center mt-5">
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Précédent">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Suivant">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Statistiques -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-4 mb-md-0">
+                <h2 class="display-4 fw-bold">{{ total_beneficiaires }}</h2>
+                <p>Bénéficiaires aidés</p>
+            </div>
+            <div class="col-md-3 mb-4 mb-md-0">
+                <h2 class="display-4 fw-bold">12</h2>
+                <p>Projets réalisés</p>
+            </div>
+            <div class="col-md-3 mb-4 mb-md-0">
+                <h2 class="display-4 fw-bold">28</h2>
+                <p>Partenaires</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="display-4 fw-bold">5</h2>
+                <p>Années d'action</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto text-center">
+                <h2 class="mb-4">Vous souhaitez nous aider à aider plus d'enfants ?</h2>
+                <p class="lead mb-4">Chaque don compte et contribue directement à améliorer la vie des enfants défavorisés.</p>
+                <a href="#" class="btn btn-primary btn-lg me-3">Faire un don</a>
+                <a href="{% url 'inscription' %}" class="btn btn-outline-primary btn-lg">Devenir membre</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block scripts %}
+<script>
+    // Fonction de recherche des bénéficiaires
+    document.getElementById('searchButton').addEventListener('click', function() {
+        const searchText = document.getElementById('searchInput').value.toLowerCase();
+        const beneficiaires = document.querySelectorAll('.beneficiaire-item');
+        
+        beneficiaires.forEach(function(item) {
+            const name = item.querySelector('.card-title').textContent.toLowerCase();
+            const description = item.querySelector('.card-text').textContent.toLowerCase();
+            
+            if (name.includes(searchText) || description.includes(searchText)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+    
+    // Recherche en temps réel
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        document.getElementById('searchButton').click();
+    });
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Membres - {{ block.super }}{% endblock %}
+
+{% block content %}
+
+
+    <!-- Header Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Notre Équipe</h1>
+                    <p class="lead">Découvrez les membres engagés qui font vivre notre association au quotidien</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'inscription' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Rejoindre l'équipe
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="py-3 bg-light">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'accueil' %}">Accueil</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'association' %}">Association</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Membres</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Filtres et Recherche -->
+    <section class="py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" id="search-members" class="form-control" placeholder="Rechercher un membre...">
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <select id="filter-role" class="form-select">
+                        <option value="">Tous les rôles</option>
+                        <option value="bureau">Bureau</option>
+                        <option value="benevole">Bénévole</option>
+                        <option value="membre">Membre actif</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liste des Membres -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row" id="members-container">
+                {% for membre in membres %}
+                <div class="col-lg-4 col-md-6 mb-4 member-card" data-role="{{ membre.role }}">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="position-relative">
+                            {% if membre.photo %}
+                            <img src="{{ membre.photo.url }}" class="card-img-top" alt="{{ membre.prenom }} {{ membre.nom }}" style="height: 250px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 250px;">
+                                <i class="fas fa-user fa-5x text-light"></i>
+                            </div>
+                            {% endif %}
+                            
+                            {% if membre.role == 'bureau' %}
+                            <span class="position-absolute top-0 end-0 m-2 badge bg-warning badge-role">
+                                <i class="fas fa-star me-1"></i>Bureau
+                            </span>
+                            {% elif membre.role == 'benevole' %}
+                            <span class="position-absolute top-0 end-0 m-2 badge bg-success badge-role">
+                                <i class="fas fa-hands-helping me-1"></i>Bénévole
+                            </span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="card-body text-center">
+                            <h5 class="card-title mb-1">{{ membre.prenom }} {{ membre.nom }}</h5>
+                            <p class="text-muted mb-2">{{ membre.poste }}</p>
+                            
+                            {% if membre.description %}
+                            <p class="card-text small text-muted mb-3">{{ membre.description|truncatewords:20 }}</p>
+                            {% endif %}
+                            
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                {% if membre.email %}
+                                <a href="mailto:{{ membre.email }}" class="text-primary" title="Envoyer un email">
+                                    <i class="fas fa-envelope fa-lg"></i>
+                                </a>
+                                {% endif %}
+                                
+                                {% if membre.linkedin %}
+                                <a href="{{ membre.linkedin }}" target="_blank" class="text-primary" title="Profil LinkedIn">
+                                    <i class="fab fa-linkedin fa-lg"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="d-flex justify-content-center gap-2">
+                                <span class="badge bg-light text-dark">
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Membre depuis {{ membre.date_adhesion|date:"Y" }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-users fa-4x text-muted mb-4"></i>
+                    <h3 class="text-muted">Aucun membre à afficher pour le moment</h3>
+                    <p class="text-muted">Revenez bientôt pour découvrir notre équipe !</p>
+                    <a href="{% url 'association' %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-arrow-left me-2"></i>Retour à l'association
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="mb-4">Vous souhaitez nous rejoindre ?</h2>
+            <p class="lead mb-4">Rejoignez notre équipe de bénévoles passionnés et contribuez à notre mission</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{% url 'inscription' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>Devenir membre
+                </a>
+                <a href="{% url 'contact' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-info-circle me-2"></i>Plus d'informations
+                </a>
+                <a href="{% url 'association' %}" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Retour à l'association
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+{% endblock %}

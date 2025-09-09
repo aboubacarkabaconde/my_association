@@ -1,0 +1,132 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Faire un Don - {{ block.super }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title mb-5">Faire un Don</h1>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Formulaire de don</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.nom.id_for_label }}" class="form-label">Nom</label>
+                                    {{ form.nom }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                                    {{ form.email }}
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.type_don.id_for_label }}" class="form-label">Type de don</label>
+                                {{ form.type_don }}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.montant.id_for_label }}" class="form-label">Montant (CFA)</label>
+                                {{ form.montant }}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.message.id_for_label }}" class="form-label">Message (optionnel)</label>
+                                {{ form.message }}
+                            </div>
+                            
+                            <div class="mb-3 form-check">
+                                {{ form.est_annonyme }}
+                                <label class="form-check-label" for="{{ form.est_annonyme.id_for_label }}">Rester anonyme</label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg">Faire un don</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h4 class="mb-0">Votre don fait la différence</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 50CFA = des soins médicaux pour un enfant</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 100CFA = un mois de nourriture</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h4 class="mb-0">Dons récents</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>Pierre M.</div>
+                                <span class="badge bg-primary rounded-pill">50CFA</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>Marie L.</div>
+                                <span class="badge bg-primary rounded-pill">100CFA</span>
+                            </div>
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>Anonyme</div>
+                                <span class="badge bg-primary rounded-pill">25CFA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projets en cours -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-5">Projets en cours</h2>
+        
+        <div class="row">
+            {% for projet in projets_en_cours %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="{{ projet.image.url }}" class="card-img-top" alt="{{ projet.titre }}" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ projet.titre }}</h5>
+                        <p class="card-text">{{ projet.description|truncatewords:20 }}</p>
+                        
+                        <div class="progress mb-3">
+                            <div class="progress-bar" role="progressbar" style="width: {{ projet.pourcentage_finance }}%;" 
+                                 aria-valuenow="{{ projet.pourcentage_finance }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ projet.pourcentage_finance|floatformat:0 }}%
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between text-muted small">
+                            <span>{{ projet.montant_actuel }}€ / {{ projet.objectif_financier }}€</span>
+                            <span>{{ projet.jours_restants }} jours restants</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'projet_detail' projet.pk %}" class="btn btn-sm btn-outline-primary">Voir le projet</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

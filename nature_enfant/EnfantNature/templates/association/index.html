@@ -1,0 +1,167 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Accueil - Association Solidarité Enfants{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, rgba(220, 231, 60, 0.9), rgba(243, 156, 18, 0.9)), url('{% static "images/hero-bg.jpg" %}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 120px 0 80px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-50">
+            <div class="col-lg-7" data-aos="fade-right">
+                <h1 class="display-4 fw-bold mb-4">Chaque enfant mérite un avenir meilleur</h1>
+                <p class="lead mb-5">Notre association œuvre quotidiennement pour offrir éducation, soins et espoir aux enfants défavorisés.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'faire_don' %}" class="btn btn-light btn-lg px-4 py-3 fw-medium">
+                        <i class="fas fa-heart me-2"></i>Faire un don
+                    </a>
+                    <a href="{% url 'beneficiaires' %}" class="btn btn-outline-light btn-lg px-4 py-3 fw-medium">
+                        <i class="fas fa-hands-helping me-2"></i>Devenir bénévole
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5" data-aos="fade-left">
+                <div class="text-center">
+                    <img src="{% static 'images/istockphoto-1353379254-612x612.jpg' %}" alt="Enfants heureux" class="img-fluid" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistiques -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center counter-container">
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-item">
+                    <div class="stat-number counter" data-target="{{ total_beneficiaires }}">0</div>
+                    <p class="fw-medium mb-0">Enfants aidés</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-item">
+                    <div class="stat-number counter" data-target="12">0</div>
+                    <p class="fw-medium mb-0">Projets réalisés</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-item">
+                    <div class="stat-number counter" data-target="45">0</div>
+                    <p class="fw-medium mb-0">Bénévoles actifs</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-item">
+                    <div class="stat-number counter" data-target="{{ total_dons|floatformat:0 }}">0</div>
+                    <p class="fw-medium mb-0">Dons collectés (CFA)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Actualités récentes -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="section-title">Nos dernières actualités</h2>
+                <p class="lead">Découvrez nos actions et événements récents</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for actualite in dernieres_actualites %}
+            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
+                <div class="card h-100">
+                    {% if actualite.image %}
+                    <img src="{{ actualite.image.url }}" class="card-img-top" alt="{{ actualite.titre }}" style="height: 220px; object-fit: cover;">
+                    {% else %}
+                    <img src="{% static 'images/pexels-jairo-david-arboleda-621072-1425883.jpg' %}" class="card-img-top" alt="{{ actualite.titre }}" style="height: 220px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ actualite.categorie.nom }}</span>
+                        <h5 class="card-title">{{ actualite.titre }}</h5>
+                        <p class="card-text text-muted">{{ actualite.resume|default:actualite.contenu|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <small class="text-muted"><i class="far fa-calendar me-1"></i> {{ actualite.date_publication|date:"d/m/Y" }}</small>
+                            <small class="text-muted"><i class="far fa-eye me-1"></i> {{ actualite.nombre_vues }} vues</small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pt-0">
+                        <a href="{% url 'actualite_detail' actualite.pk %}" class="btn btn-outline-primary w-100">Lire la suite</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-newspaper fa-4x text-muted mb-3"></i>
+                <h3>Aucune actualité pour le moment</h3>
+                <p class="text-muted">Revenez bientôt pour découvrir nos dernières activités.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if dernieres_actualites %}
+        <div class="text-center mt-4" data-aos="fade-up">
+            <a href="{% url 'actualites' %}" class="btn btn-primary px-5">Voir toutes les actualités</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Appel à l'action -->
+<section class="py-5 text-white" style="background: linear-gradient(135deg, var(--primary-color), var(--accent-color));">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-3">Rejoignez-nous dans cette belle aventure solidaire</h2>
+                <p class="lead mb-0">Votre soutien, qu'il soit financier ou humain, change concrètement la vie des enfants.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{% url 'faire_don' %}" class="btn btn-light btn-lg me-3" style="color: var(--primary-color);">Faire un don</a>
+                <a href="{% url 'inscription' %}" class="btn btn-outline-light btn-lg">Devenir bénévole</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Compteur animé
+    document.addEventListener('DOMContentLoaded', function() {
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+        
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const count = +counter.innerText;
+            const increment = target / speed;
+            
+            if (count < target) {
+                counter.innerText = Math.ceil(count + increment);
+                setTimeout(() => {
+                    counter.innerText = target.toLocaleString();
+                }, 1000);
+            } else {
+                counter.innerText = target.toLocaleString();
+            }
+        });
+    });
+</script>
+{% endblock %}

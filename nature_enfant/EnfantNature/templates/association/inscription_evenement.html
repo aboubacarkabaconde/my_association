@@ -1,0 +1,174 @@
+<!-- EnfantNature/templates/association/inscription_evenement.html -->
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Inscription à l'événement - {{ evenement.titre }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'accueil' %}">Accueil</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'evenements' %}">Événements</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Inscription</li>
+                </ol>
+            </nav>
+
+            <!-- En-tête -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold text-primary mb-3">Inscription à l'événement</h1>
+                <p class="lead">Réservez votre place pour cet événement exceptionnel</p>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <!-- Détails de l'événement -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            {% if evenement.image %}
+                            <img src="{{ evenement.image.url }}" alt="{{ evenement.titre }}" class="img-fluid rounded" style="max-height: 200px; object-fit: cover;">
+                            {% else %}
+                            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="fas fa-calendar-alt fa-3x text-muted"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <h2 class="h4 text-primary">{{ evenement.titre }}</h2>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                {{ evenement.date_debut|date:"d F Y" }} 
+                                {% if evenement.date_fin %}
+                                - {{ evenement.date_fin|date:"d F Y" }}
+                                {% endif %}
+                            </p>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-clock me-2"></i>
+                                {{ evenement.date_debut|date:"H:i" }} - {{ evenement.date_fin|date:"H:i" }}
+                            </p>
+                            <p class="text-muted mb-2">
+                                <i class="fas fa-map-marker-alt me-2"></i>
+                                {{ evenement.lieu }}
+                            </p>
+                            {% if evenement.prix > 0 %}
+                            <p class="h5 text-success mb-0">
+                                <strong>{{ evenement.prix }} €</strong>
+                            </p>
+                            {% else %}
+                            <p class="text-success mb-0">
+                                <strong>Gratuit</strong>
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Formulaire d'inscription -->
+                    <h3 class="h5 mb-4">Vos informations de participation</h3>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.nombre_personnes.id_for_label }}" class="form-label">
+                                    <strong>Nombre de personnes *</strong>
+                                </label>
+                                {{ form.nombre_personnes }}
+                                {% if form.nombre_personnes.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.nombre_personnes.errors %}
+                                        {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <div class="form-text">Incluant vous-même. Maximum 10 personnes.</div>
+                            </div>
+                            
+                            {% if evenement.prix > 0 %}
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">
+                                    <strong>Total à régler</strong>
+                                </label>
+                                <div class="form-control-plaintext">
+                                    <span id="total-price" class="h5 text-success">0 €</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Informations supplémentaires -->
+                        <div class="mb-4">
+                            <label class="form-label"><strong>Informations complémentaires</strong></label>
+                            <div class="form-text">
+                                {% if user.is_authenticated %}
+                                    Vous serez inscrit en tant que <strong>{{ user.get_full_name|default:user.username }}</strong>.
+                                    {% if user.email %}Votre email : <strong>{{ user.email }}</strong>{% endif %}
+                                {% else %}
+                                    <a href="{% url 'login' %}?next={{ request.path }}">Connectez-vous</a> pour pré-remplir vos informations.
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'evenements' %}" class="btn btn-outline-secondary me-md-2">
+                                <i class="fas fa-arrow-left me-2"></i>Retour aux événements
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check-circle me-2"></i>Confirmer l'inscription
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Informations importantes -->
+            <div class="alert alert-info mt-4">
+                <h4 class="alert-heading h6"><i class="fas fa-info-circle me-2"></i>Informations importantes</h4>
+                <ul class="mb-0 small">
+                    <li>Votre inscription sera confirmée par email</li>
+                    <li>En cas d'empêchement, merci de nous prévenir au moins 48h à l'avance</li>
+                    <li>Pour les événements payants, le paiement s'effectuera sur place</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if evenement.prix > 0 %}
+<script>
+    // Calcul du prix total en temps réel
+    document.addEventListener('DOMContentLoaded', function() {
+        const nombrePersonnes = document.getElementById('{{ form.nombre_personnes.id_for_label }}');
+        const totalPrice = document.getElementById('total-price');
+        const prixUnitaire = {{ evenement.prix }};
+        
+        function updateTotal() {
+            const nombre = parseInt(nombrePersonnes.value) || 0;
+            const total = nombre * prixUnitaire;
+            totalPrice.textContent = total + ' €';
+        }
+        
+        nombrePersonnes.addEventListener('change', updateTotal);
+        nombrePersonnes.addEventListener('input', updateTotal);
+        
+        // Initial calculation
+        updateTotal();
+    });
+</script>
+{% endif %}
+{% endblock %}

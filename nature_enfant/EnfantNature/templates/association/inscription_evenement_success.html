@@ -1,0 +1,86 @@
+<!-- EnfantNature/templates/association/inscription_evenement_success.html -->
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Inscription Confirmée - {{ evenement.titre }}{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <!-- Icône de succès -->
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+            </div>
+            
+            <!-- Message de confirmation -->
+            <h1 class="display-5 fw-bold text-primary mb-3">Inscription Confirmée !</h1>
+            <p class="lead mb-4">Votre participation à l'événement a été enregistrée avec succès.</p>
+            
+            <!-- Détails de l'inscription -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-4">
+                    <h3 class="card-title text-primary mb-3">Récapitulatif de votre inscription</h3>
+                    
+                    <div class="row text-start">
+                        <div class="col-md-6 mb-2">
+                            <strong>Événement:</strong> {{ inscription.evenement.titre }}
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Date:</strong> {{ inscription.evenement.date_debut|date:"d/m/Y" }}
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Lieu:</strong> {{ inscription.evenement.lieu }}
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Nombre de personnes:</strong> {{ inscription.nombre_personnes }}
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Date d'inscription:</strong> {{ inscription.date_inscription|date:"d/m/Y H:i" }}
+                        </div>
+                        {% if inscription.evenement.prix > 0 %}
+                        <div class="col-md-6 mb-2">
+                            <strong>Total à régler:</strong> 
+                            <span class="text-success fw-bold">
+                                {{ inscription.total }} €
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-grid gap-2 d-md-flex justify-content-center">
+                <a href="{% url 'evenements' %}" class="btn btn-primary me-md-3">
+                    <i class="fas fa-calendar me-2"></i>Voir tous les événements
+                </a>
+                <a href="{% url 'accueil' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-home me-2"></i>Retour à l'accueil
+                </a>
+            </div>
+
+            <!-- Informations supplémentaires -->
+            <div class="mt-5 pt-4 border-top">
+                <h4 class="text-primary mb-3">Prochaines étapes</h4>
+                <div class="row text-start">
+                    <div class="col-md-6 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-envelope text-primary mb-2" style="font-size: 2rem;"></i>
+                            <h5>Email de confirmation</h5>
+                            <p class="small">Vous recevrez un email de confirmation sous peu.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-bell text-primary mb-2" style="font-size: 2rem;"></i>
+                            <h5>Rappel</h5>
+                            <p class="small">Nous vous enverrons un rappel 24h avant l'événement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

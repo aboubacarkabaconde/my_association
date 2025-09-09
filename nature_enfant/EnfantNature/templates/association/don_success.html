@@ -1,0 +1,88 @@
+<!-- EnfantNature/templates/association/don_success.html -->
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Don Réussi - Association Solidarité Enfants{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <!-- Icône de succès -->
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+            </div>
+            
+            <!-- Message de confirmation -->
+            <h1 class="display-4 fw-bold text-primary mb-3">Merci pour votre don !</h1>
+            <p class="lead mb-4">Votre soutien fait toute la différence pour les enfants défavorisés.</p>
+            
+            <!-- Détails du don -->
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-4">
+                    <h3 class="card-title text-primary mb-3">Récapitulatif de votre don</h3>
+                    <div class="row text-start">
+                        <div class="col-md-6 mb-2">
+                            <strong>Montant:</strong> {{ don.montant }}€
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Type de don:</strong> {{ don.type_don.nom }}
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Date:</strong> {{ don.date_don|date:"d/m/Y" }}
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <strong>Statut:</strong> 
+                            <span class="badge bg-success">Confirmé</span>
+                        </div>
+                        {% if don.message %}
+                        <div class="col-12 mt-3">
+                            <strong>Votre message:</strong>
+                            <p class="fst-italic mt-2">"{{ don.message }}"</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-grid gap-2 d-md-flex justify-content-center">
+                <a href="{% url 'accueil' %}" class="btn btn-primary btn-lg me-md-3">
+                    <i class="fas fa-home me-2"></i>Retour à l'accueil
+                </a>
+                <a href="{% url 'actualites' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-newspaper me-2"></i>Voir nos actions
+                </a>
+            </div>
+
+            <!-- Informations supplémentaires -->
+            <div class="mt-5 pt-4 border-top">
+                <h4 class="text-primary mb-3">Que se passe-t-il maintenant ?</h4>
+                <div class="row text-start">
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-envelope text-primary mb-2" style="font-size: 2rem;"></i>
+                            <h5>Email de confirmation</h5>
+                            <p>Vous recevrez un email de confirmation dans quelques minutes.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-receipt text-primary mb-2" style="font-size: 2rem;"></i>
+                            <h5>Reçu fiscal</h5>
+                            <p>Votre reçu fiscal sera envoyé par email début janvier.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-heart text-primary mb-2" style="font-size: 2rem;"></i>
+                            <h5>Impact de votre don</h5>
+                            <p>Votre don aidera directement les enfants dans le besoin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

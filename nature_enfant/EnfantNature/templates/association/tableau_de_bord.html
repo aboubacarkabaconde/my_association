@@ -1,0 +1,177 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Mon Compte - {{ block.super }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title mb-5">Mon Tableau de Bord</h1>
+        
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="list-group">
+                    <a href="#dons" class="list-group-item list-group-item-action active">Mes Dons</a>
+                    <a href="#parrainages" class="list-group-item list-group-item-action">Mes Parrainages</a>
+                    <a href="#evenements" class="list-group-item list-group-item-action">Mes Événements</a>
+                    <a href="#profil" class="list-group-item list-group-item-action">Mon Profil</a>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-body text-center">
+                        <img src="{% static 'images/avatar.png' %}" class="rounded-circle mb-3" alt="Avatar" width="100" height="100">
+                        <h5>{{ user.get_full_name }}</h5>
+                        <p class="text-muted">Membre depuis {{ user.date_joined|date:"F Y" }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contenu principal -->
+            <div class="col-lg-9">
+                <!-- Résumé -->
+                <div class="row mb-5">
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-primary text-white text-center">
+                            <div class="card-body">
+                                <h2 class="card-title">{{ total_dons }}€</h2>
+                                <p class="card-text">Total des dons</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-success text-white text-center">
+                            <div class="card-body">
+                                <h2 class="card-title">{{ total_parrainages }}€/mois</h2>
+                                <p class="card-text">Parrainages actifs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-info text-white text-center">
+                            <div class="card-body">
+                                <h2 class="card-title">{{ inscriptions.count }}</h2>
+                                <p class="card-text">Événements</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mes Dons -->
+                <div id="dons" class="mb-5">
+                    <h3 class="mb-4">Historique de mes dons</h3>
+                    
+                    {% if dons %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Montant</th>
+                                    <th>Type</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for don in dons %}
+                                <tr>
+                                    <td>{{ don.date_don|date:"d/m/Y" }}</td>
+                                    <td>{{ don.montant }}€</td>
+                                    <td>{{ don.type_don }}</td>
+                                    <td>
+                                        <span class="badge {% if don.statut == 'confirme' %}bg-success{% elif don.statut == 'en_attente' %}bg-warning{% else %}bg-danger{% endif %}">
+                                            {{ don.get_statut_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <p class="mb-0">Vous n'avez pas encore fait de don. <a href="{% url 'faire_don' %}">Faire un don maintenant</a></p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Mes Parrainages -->
+                <div id="parrainages" class="mb-5">
+                    <h3 class="mb-4">Mes parrainages</h3>
+                    
+                    {% if parrainages %}
+                    <div class="row">
+                        {% for parrainage in parrainages %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="{{ parrainage.beneficiaire.image.url }}" class="rounded-circle me-3" alt="{{ parrainage.beneficiaire.prenom }}" width="60" height="60" style="object-fit: cover;">
+                                        <div>
+                                            <h5 class="card-title mb-0">{{ parrainage.beneficiaire.prenom }} {{ parrainage.beneficiaire.nom }}</h5>
+                                            <p class="text-muted mb-0">{{ parrainage.beneficiaire.age }} ans</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <p><strong>Montant mensuel:</strong> {{ parrainage.montant_mensuel }}€</p>
+                                    <p><strong>Début:</strong> {{ parrainage.date_debut|date:"d/m/Y" }}</p>
+                                    {% if parrainage.date_fin %}
+                                    <p><strong>Fin:</strong> {{ parrainage.date_fin|date:"d/m/Y" }}</p>
+                                    {% endif %}
+                                    
+                                    <p class="mb-2"><strong>Statut:</strong></p>
+                                    <span class="badge {% if parrainage.statut == 'actif' %}bg-success{% elif parrainage.statut == 'en_attente' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                        {{ parrainage.get_statut_display }}
+                                    </span>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Voir les nouvelles</a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <p class="mb-0">Vous n'avez pas encore de parrainage. <a href="{% url 'parrainage' %}">Devenir parrain maintenant</a></p>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Mes Événements -->
+                <div id="evenements">
+                    <h3 class="mb-4">Mes inscriptions aux événements</h3>
+                    
+                    {% if inscriptions %}
+                    <div class="row">
+                        {% for inscription in inscriptions %}
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                {% if inscription.evenement.image %}
+                                <img src="{{ inscription.evenement.image.url }}" class="card-img-top" alt="{{ inscription.evenement.titre }}" style="height: 150px; object-fit: cover;">
+                                {% endif %}
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ inscription.evenement.titre }}</h5>
+                                    <p class="card-text"><i class="far fa-calendar-alt me-2"></i> {{ inscription.evenement.date_debut|date:"d/m/Y" }} - {{ inscription.evenement.date_fin|date:"d/m/Y" }}</p>
+                                    <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i> {{ inscription.evenement.lieu }}</p>
+                                    <p class="card-text"><i class="fas fa-users me-2"></i> {{ inscription.nombre_personnes }} personne(s)</p>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Voir détails</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <p class="mb-0">Vous n'êtes inscrit à aucun événement. <a href="{% url 'evenements' %}">Voir les événements à venir</a></p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

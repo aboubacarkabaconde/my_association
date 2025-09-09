@@ -1,0 +1,187 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Association - {{ block.super }}{% endblock %}
+
+{% block content %}
+<!-- Présentation Section -->
+<section id="presentation" class="py-5">
+    <div class="container">
+        <h1 class="section-title mb-5">Notre Association</h1>
+        
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6">
+                <h2 class="mb-4">Qui sommes-nous ?</h2>
+                <p class="lead">Solidarité Enfants est une association à but non lucratif créée en 2018, reconnue d'utilité publique depuis 2020.</p>
+                <p>Notre mission est d'aider les enfants défavorisés en leur offrant un accès à l'éducation, aux soins de santé et à un environnement favorable à leur développement.</p>
+                <p>Nous intervenons principalement dans les zones rurales et les quartiers défavorisés où l'accès aux services de base est limité.</p>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/soli.jpg' %}" class="img-fluid rounded" alt="Équipe de l'association">
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-md-4 text-center mb-4">
+                <div class="bg-light p-4 rounded h-100">
+                    <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                    <h3>Notre Mission</h3>
+                    <p>Offrir à chaque enfant, quel que soit son origine, les mêmes chances de réussite et d'épanouissement.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="bg-light p-4 rounded h-100">
+                    <i class="fas fa-eye fa-3x text-primary mb-3"></i>
+                    <h3>Notre Vision</h3>
+                    <p>Un monde où tous les enfants ont accès à l'éducation, aux soins et à un environnement sécurisé.</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="bg-light p-4 rounded h-100">
+                    <i class="fas fa-hand-holding-heart fa-3x text-primary mb-3"></i>
+                    <h3>Nos Valeurs</h3>
+                    <p>Solidarité, transparence, équité et engagement sont les piliers de toutes nos actions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Équipe Section -->
+<section id="equipe" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-5">Notre Équipe</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card text-center h-100">
+                    <img src="{% static 'images/istockphoto-646120826-612x612.jpg' %}" class="card-img-top" alt="Directrice de l'association">
+                    <div class="card-body">
+                        <h5 class="card-title">Marie Dupont</h5>
+                        <p class="text-muted">Fondatrice & Directrice</p>
+                        <p class="card-text">Fondatrice de l'association, Marie consacre sa vie à aider les enfants défavorisés depuis plus de 15 ans.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card text-center h-100">
+                    <img src="{% static 'images/istockphoto-1309257136-612x612.jpg' %}" class="card-img-top" alt="Coordinateur des projets">
+                    <div class="card-body">
+                        <h5 class="card-title">Jean Martin</h5>
+                        <p class="text-muted">Coordinateur des Projets</p>
+                        <p class="card-text">Jean assure la coordination de tous nos projets sur le terrain avec une expertise de 10 ans dans l'humanitaire.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card text-center h-100">
+                    <img src="{% static 'images/istockphoto-1470497754-612x612.jpg' %}" class="card-img-top" alt="Responsable communication">
+                    <div class="card-body">
+                        <h5 class="card-title">Sophie Leroy</h5>
+                        <p class="text-muted">Responsable Communication</p>
+                        <p class="card-text">Sophie s'occupe de la visibilité de nos actions et de la relation avec nos donateurs et partenaires.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <p class="lead">Et plus de 50 bénévoles engagés à nos côtés !</p>
+             <a href="{% url 'membres' %}" class="btn btn-outline-primary">
+                    <i class="fas fa-eye me-2"></i>Voir tous les membres
+                </a>
+            <a href="{% url 'inscription' %}" class="btn btn-primary">Rejoindre notre équipe</a>
+        </div>
+    </div>
+</section>
+
+<!-- Actions Section -->
+<section id="actions" class="py-5">
+    <div class="container">
+        <h2 class="section-title mb-5">Nos Actions</h2>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-book-open fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Programme Éducatif</h4>
+                        <p>Distribution de fournitures scolaires, soutien aux écoles défavorisées, et programmes de tutorat pour les enfants en difficulté.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-heartbeat fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Accès aux Soins</h4>
+                        <p>Organisation de campagnes médicales, vaccinations, et prise en charge des soins urgents pour les enfants nécessiteux.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-utensils fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Nutrition</h4>
+                        <p>Programmes d'alimentation scolaire et distribution de paniers alimentaires aux familles dans le besoin.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="d-flex">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-home fa-2x text-primary"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-4">
+                        <h4>Environnement Sécure</h4>
+                        <p>Rénovation d'écoles, création d'espaces de jeu, et amélioration des conditions de vie des enfants.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'actualites' %}" class="btn btn-outline-primary">Voir toutes nos actions</a>
+        </div>
+    </div>
+</section>
+
+<!-- Partenaires Section -->
+<section id="partenaires" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-5">Nos Partenaires</h2>
+        <p class="lead text-center mb-5">Nous travaillons avec des organisations engagées pour maximiser notre impact.</p>
+        
+        <div class="row align-items-center">
+            {% for partenaire in partenaires %}
+            <div class="col-md-3 col-6 mb-4 text-center">
+                {% if partenaire.logo %}
+                <img src="{{ partenaire.logo.url }}" class="img-fluid" alt="{{ partenaire.nom }}" style="max-height: 100px;">
+                {% else %}
+                <div class="bg-white p-3 rounded">
+                    <strong>{{ partenaire.nom }}</strong>
+                </div>
+                {% endif %}
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-3">
+                <i class="fas fa-handshake fa-3x text-muted mb-3"></i>
+                <p>Nos informations partenaires seront bientôt disponibles.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <h3 class="mb-4">Vous souhaitez devenir partenaire ?</h3>
+            <a href="{% url 'contact' %}" class="btn btn-primary">Contactez-nous</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

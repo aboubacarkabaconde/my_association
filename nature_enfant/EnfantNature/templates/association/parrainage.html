@@ -1,0 +1,103 @@
+{% extends 'association/base.html' %}
+{% load static %}
+
+{% block title %}Parrainage - {{ block.super }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="section-title mb-5">Parrainer un Enfant</h1>
+        
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-5">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="mb-0">Devenir Parrain/Marraine</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Le parrainage permet d'offrir un soutien régulier à un enfant défavorisé et de suivre son évolution.</p>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.beneficiaire.id_for_label }}" class="form-label">Choisissez un enfant à parrainer</label>
+                                {{ form.beneficiaire }}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.montant_mensuel.id_for_label }}" class="form-label">Montant mensuel (€)</label>
+                                {{ form.montant_mensuel }}
+                                <div class="form-text">Un montant minimum de 10€ est requis pour le parrainage.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.message.id_for_label }}" class="form-label">Message pour votre filleul (optionnel)</label>
+                                {{ form.message }}
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <h5><i class="fas fa-info-circle me-2"></i>Engagement</h5>
+                                <p class="mb-0">En devenant parrain, vous vous engagez à verser le montant choisi chaque mois pendant au moins un an. Vous recevrez des nouvelles régulières de votre filleul.</p>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg">Devenir parrain</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                {% if beneficiaire_selected %}
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h4 class="mb-0">Enfant sélectionné</h4>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="{{ beneficiaire_selected.image.url }}" class="rounded-circle mb-3" alt="{{ beneficiaire_selected.prenom }}" width="150" height="150" style="object-fit: cover;">
+                        <h5>{{ beneficiaire_selected.prenom }} {{ beneficiaire_selected.nom }}</h5>
+                        <p class="text-muted">{{ beneficiaire_selected.age }} ans</p>
+                        <p>{{ beneficiaire_selected.description|truncatewords:30 }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h4 class="mb-0">Votre impact</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-school text-primary me-2"></i> Scolarité assurée</li>
+                            <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i> Nutrition équilibrée</li>
+                            <li class="mb-2"><i class="fas fa-heartbeat text-primary me-2"></i> Accès aux soins</li>
+                            <li class="mb-2"><i class="fas fa-tshirt text-primary me-2"></i> Vêtements et fournitures</li>
+                            <li class="mb-2"><i class="fas fa-smile text-primary me-2"></i> Soutien moral et affectif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Liste des bénéficiaires disponibles pour parrainage -->
+        <h2 class="section-title mb-4">Enfants en attente de parrainage</h2>
+        <div class="row">
+            {% for beneficiaire in beneficiaires %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <img src="{{ beneficiaire.image.url }}" class="card-img-top" alt="{{ beneficiaire.prenom }} {{ beneficiaire.nom }}" style="height: 250px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ beneficiaire.prenom }} {{ beneficiaire.nom }}</h5>
+                        <p class="card-text">{{ beneficiaire.age }} ans</p>
+                        <p class="card-text">{{ beneficiaire.description|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'parrainage_beneficiaire' beneficiaire.id %}" class="btn btn-primary">Parrainer {{ beneficiaire.prenom }}</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
