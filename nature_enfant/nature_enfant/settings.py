@@ -25,9 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-@eh&!*7ym)9apmlz*3kb-%*6q!jv+ec-z+!0v6lsfrg9&knby*'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False  # Doit être True pour que la toolbar fonctionne
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['votreusername.pythonanywhere.com', 'localhost']
 
 
 # En production
@@ -162,22 +162,19 @@ STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'EnfantNature/static'),]
 
-DEBUG = True  # Doit être True pour que la toolbar fonctionne
+
+
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-
-
 
 # Fichiers médias
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# Configuration d'envoi d'email (à adapter)
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'boukabconde123@gmail.com'
-EMAIL_HOST_PASSWORD = '0072310AB'
+
+
+
+
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
